@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text="appTitle"></title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div id="leave-guard" data-clickable aria-hidden="true" hidden></div>
+  <main id="stage">
+    <aside id="popup" data-clickable hidden>
+      <section class="popup-section">
+        <div id="popup-line" class="popup-korean"></div>
+        <p id="translation" class="answer"></p>
+      </section>
+      <section class="popup-section word-section">
+        <div><strong id="popup-word"></strong> <span class="rough" data-text="roughLabel"></span></div>
+        <p id="gloss" class="answer"></p>
+      </section>
+    </aside>
+    <div id="subtitle" data-clickable data-text="overlaySubtitleLabel" data-text-attribute="ariaLabel"></div>
+  </main>
+  <script src="../text/en.js"></script>
+  <script src="../text/ko.js"></script>
+  <script src="../text/page.js"></script>
+  <script src="state.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

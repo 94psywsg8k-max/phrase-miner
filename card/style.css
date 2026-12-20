@@ -1,0 +1,214 @@
+/* Quiet listen-first card layout for Anki light and dark modes. */
+
+
+:root{
+  color-scheme: light dark;
+
+  
+  --bg:#f8f9fb; --bg-2:#f1f3f7;
+  --card:#ffffff; --card-solid:#ffffff; --surface:#ffffff;
+  --glass:rgba(255,255,255,.62);
+  --border:rgba(38,40,48,.12); --text:#262830; --muted:#61636c;
+
+  
+  --accent:#475fb1; --accent-2:#6f9a78; --on-accent:#ffffff;
+
+  
+  --good:#187048; --warn:#8a5a12; --crit:#a83a30;
+
+  
+  --chart-1:#60a5fa; --chart-2:#818cf8; --chart-3:#c084fc;
+  --chart-4:#f472b6; --chart-5:#fb923c; --chart-6:#f59e0b;
+  --chart-7:#34d399; --chart-8:#22c55e; --chart-9:#64748b;
+  --chart-0:#94a3b8; 
+
+  
+  --chart-1-deep:color-mix(in srgb, var(--chart-1), black 25%);
+  --chart-2-deep:color-mix(in srgb, var(--chart-2), black 25%);
+  --chart-3-deep:color-mix(in srgb, var(--chart-3), black 25%);
+  --chart-4-deep:color-mix(in srgb, var(--chart-4), black 25%);
+  --chart-5-deep:color-mix(in srgb, var(--chart-5), black 25%);
+  --chart-6-deep:color-mix(in srgb, var(--chart-6), black 25%);
+  --chart-7-deep:color-mix(in srgb, var(--chart-7), black 25%);
+  --chart-8-deep:color-mix(in srgb, var(--chart-8), black 25%);
+  --chart-9-deep:color-mix(in srgb, var(--chart-9), black 25%);
+  --chart-0-deep:color-mix(in srgb, var(--chart-0), black 25%);
+
+  
+  --blue:#475fb1; --indigo:#7389d0; --purple:#6c5cab;
+  --green:#187048; --amber:#8a5a12; --red:#a83a30;
+
+  
+  --page-narrow:900px; --page-default:1200px; --page-wide:1440px;
+  --page-pad:clamp(16px, 3vw, 32px);
+
+  
+  --radius:14px; --radius-sm:9px; --blur:22px;
+  --hi:rgba(255,255,255,.6);
+  --ring:color-mix(in srgb, var(--accent), transparent 78%);
+  --shadow:0 1px 2px rgba(20,28,44,.06), 0 10px 28px -12px rgba(20,28,44,.24);
+  --dur:.28s; --ease:cubic-bezier(.22,.61,.36,1);
+  
+  --scrim:color-mix(in srgb,#000 38%,transparent);
+  --lift:0 16px 30px -24px color-mix(in srgb,#000 80%,transparent);
+
+  
+  
+  --fs-micro:11px;    
+  --fs-small:12px;    
+  --fs-ui:13px;       
+  --fs-body:13.5px;   
+  --fs-lead:15px;     
+  --fs-h2:.95rem;     
+  --fs-h1:1.25rem;    
+  --fs-kpi:28px;      
+  --ls-micro:.08em;   
+  --radius-xs:6px;    
+  --radius-md:12px;   
+  
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px;
+}
+
+
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme: dark;
+    --bg:#131419; --bg-2:#0f1013;
+    --card:#20222b; --card-solid:#20222b; --surface:#20222b;
+    --glass:rgba(34,36,44,.55);
+    --border:rgba(255,255,255,.09); --text:#e8e9ee; --muted:#9da0ab;
+    --accent:#93a9ea; --accent-2:#8fb897; --on-accent:#111219;
+    --good:#4ec98c; --warn:#e0a944; --crit:#ef7b72;
+    --blue:#93a9ea; --indigo:#a9bcf0; --purple:#b8a9e6;
+    --green:#4ec98c; --amber:#e0a944; --red:#ef7b72;
+    --hi:rgba(255,255,255,.05);
+    --shadow:0 16px 40px -18px rgba(0,0,0,.55);
+  }
+}
+
+
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f8f9fb; --bg-2:#f1f3f7;
+  --card:#ffffff; --card-solid:#ffffff; --surface:#ffffff;
+  --glass:rgba(255,255,255,.62);
+  --border:rgba(38,40,48,.12); --text:#262830; --muted:#61636c;
+  --accent:#475fb1; --accent-2:#6f9a78; --on-accent:#ffffff;
+  --good:#187048; --warn:#8a5a12; --crit:#a83a30;
+  --blue:#475fb1; --indigo:#7389d0; --purple:#6c5cab;
+  --green:#187048; --amber:#8a5a12; --red:#a83a30;
+  --hi:rgba(255,255,255,.6);
+  --shadow:0 1px 2px rgba(20,28,44,.06), 0 10px 28px -12px rgba(20,28,44,.24);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#131419; --bg-2:#0f1013;
+  --card:#20222b; --card-solid:#20222b; --surface:#20222b;
+  --glass:rgba(34,36,44,.55);
+  --border:rgba(255,255,255,.09); --text:#e8e9ee; --muted:#9da0ab;
+  --accent:#93a9ea; --accent-2:#8fb897; --on-accent:#111219;
+  --good:#4ec98c; --warn:#e0a944; --crit:#ef7b72;
+  --blue:#93a9ea; --indigo:#a9bcf0; --purple:#b8a9e6;
+  --green:#4ec98c; --amber:#e0a944; --red:#ef7b72;
+  --hi:rgba(255,255,255,.05);
+  --shadow:0 16px 40px -18px rgba(0,0,0,.55);
+}
+
+
+.card {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.phrase-card {
+  margin: 0 auto;
+  max-width: 680px;
+}
+
+.audio { margin: 0 0 30px; }
+
+.kr {
+  color: inherit;
+  cursor: pointer;
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: 580;
+  line-height: 1.45;
+  transition: filter 150ms ease, opacity 150ms ease;
+}
+
+.kr.blurred {
+  filter: blur(9px);
+  opacity: 0.62;
+  user-select: none;
+}
+
+.reveal-hint,
+.shadow-hint,
+.src {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-top: 14px;
+}
+
+.shadow-hint { margin-bottom: 24px; }
+
+#answer {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0 auto 24px;
+  max-width: 680px;
+}
+
+.translation {
+  font-size: 22px;
+  line-height: 1.45;
+}
+
+.picture { margin-top: 24px; }
+
+.picture img {
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.tg,
+.notes {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 22px;
+}
+
+.notes,
+.src { color: var(--muted); }
+
+.src { margin-top: 30px; }
+
+.card.nightMode,
+.card.night_mode {
+  
+  color-scheme: dark;
+  --bg:#131419; --bg-2:#0f1013;
+  --card:#20222b; --card-solid:#20222b; --surface:#20222b;
+  --glass:rgba(34,36,44,.55);
+  --border:rgba(255,255,255,.09); --text:#e8e9ee; --muted:#9da0ab;
+  --accent:#93a9ea; --accent-2:#8fb897; --on-accent:#111219;
+  --good:#4ec98c; --warn:#e0a944; --crit:#ef7b72;
+  --blue:#93a9ea; --indigo:#a9bcf0; --purple:#b8a9e6;
+  --green:#4ec98c; --amber:#e0a944; --red:#ef7b72;
+  --hi:rgba(255,255,255,.05);
+  --shadow:0 16px 40px -18px rgba(0,0,0,.55);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr { transition: none; }
+}

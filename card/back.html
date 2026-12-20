@@ -1,0 +1,46 @@
+<!-- Card back: replay audio, then show meaning and context. -->
+<main class="phrase-card phrase-back">
+  <div class="audio">{{Audio}}</div>
+  <div class="shadow-hint">@@cardShadow@@</div>
+  <div class="kr">{{Korean}}</div>
+  <hr id="answer">
+  <div class="translation">{{Translation}}</div>
+  {{#Picture}}<div class="picture">{{Picture}}</div>{{/Picture}}
+  {{#Target}}<div class="tg"><b>{{Target}}</b> - {{Gloss}}</div>{{/Target}}
+  {{#Notes}}<div class="notes">{{Notes}}</div>{{/Notes}}
+  <div class="src">{{Source}}</div>
+</main>
+<script>
+  (function () {
+    "use strict";
+    var root = document.querySelector(".kr");
+    var target = "{{Target}}"
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, "&");
+    if (!root || !target) return;
+
+    function boldFirstTextMatch(node) {
+      var children = node.childNodes.slice ? node.childNodes.slice() : Array.prototype.slice.call(node.childNodes);
+      for (var i = 0; i < children.length; i += 1) {
+        var child = children[i];
+        if (child.nodeType === 3) {
+          var start = child.nodeValue.indexOf(target);
+          if (start === -1) continue;
+          var match = start ? child.splitText(start) : child;
+          match.splitText(target.length);
+          var bold = document.createElement("b");
+          bold.appendChild(document.createTextNode(match.nodeValue));
+          match.parentNode.replaceChild(bold, match);
+          return true;
+        }
+        if (child.nodeType === 1 && boldFirstTextMatch(child)) return true;
+      }
+      return false;
+    }
+
+    boldFirstTextMatch(root);
+  }());
+</script>

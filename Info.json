@@ -1,0 +1,51 @@
+{
+  "name": "Phrase miner",
+  "version": "0.1.7",
+  "author": {
+    "name": "phrase-miner"
+  },
+  "ghVersion": 3,
+  "identifier": "local.phrase-miner",
+  "description": "Mine subtitle lines with their audio into Anki.",
+  "entry": "main.js",
+  "sidebarTab": {
+    "name": "Phrase"
+  },
+  "permissions": [
+    "file-system",
+    "network-request",
+    "show-osd",
+    "video-overlay"
+  ],
+  "allowedDomains": [
+    "api-free.deepl.com",
+    "api.deepl.com",
+    "127.0.0.1",
+    "localhost"
+  ],
+  "preferencesPage": "preferences.html",
+  "preferenceDefaults": {
+    "deeplKey": "",
+    "ankiUrl": "http://127.0.0.1:8765",
+    "learner": "ko-en",
+    "deck": "Korean",
+    "deckDe": "German",
+    "deckEn": "English",
+    "levelDe": "B1-B2",
+    "levelEn": "B1-B2",
+    "availableDecks": "",
+    "noteType": "Korean Phrase",
+    "ffmpegPath": "/opt/homebrew/bin/ffmpeg",
+    "ytdlpPath": "/opt/homebrew/bin/yt-dlp",
+    "claudePath": "~/.local/bin/claude",
+    "claudeModel": "sonnet",
+    "audioPadSeconds": 0.25,
+    "hotkey": "Meta+Shift+k",
+    "resumeAfterAdd": true,
+    "translateProvider": "deepl",
+    "hoverSubtitles": true,
+    "pauseOnHover": true,
+    "overlayHotkey": "Meta+Shift+h"
+  },
+  "ghRepo": "94psywsg8k-max/phrase-miner"
+}

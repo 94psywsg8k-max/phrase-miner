@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title data-text="appTitle"></title>
+<style>
+
+
+:root{
+  color-scheme: light dark;
+
+  
+  --bg:#f8f9fb; --bg-2:#f1f3f7;
+  --card:#ffffff; --card-solid:#ffffff; --surface:#ffffff;
+  --glass:rgba(255,255,255,.62);
+  --border:rgba(38,40,48,.12); --text:#262830; --muted:#61636c;
+
+  
+  --accent:#475fb1; --accent-2:#6f9a78; --on-accent:#ffffff;
+
+  
+  --good:#187048; --warn:#8a5a12; --crit:#a83a30;
+
+  
+  --chart-1:#60a5fa; --chart-2:#818cf8; --chart-3:#c084fc;
+  --chart-4:#f472b6; --chart-5:#fb923c; --chart-6:#f59e0b;
+  --chart-7:#34d399; --chart-8:#22c55e; --chart-9:#64748b;
+  --chart-0:#94a3b8; 
+
+  
+  --chart-1-deep:color-mix(in srgb, var(--chart-1), black 25%);
+  --chart-2-deep:color-mix(in srgb, var(--chart-2), black 25%);
+  --chart-3-deep:color-mix(in srgb, var(--chart-3), black 25%);
+  --chart-4-deep:color-mix(in srgb, var(--chart-4), black 25%);
+  --chart-5-deep:color-mix(in srgb, var(--chart-5), black 25%);
+  --chart-6-deep:color-mix(in srgb, var(--chart-6), black 25%);
+  --chart-7-deep:color-mix(in srgb, var(--chart-7), black 25%);
+  --chart-8-deep:color-mix(in srgb, var(--chart-8), black 25%);
+  --chart-9-deep:color-mix(in srgb, var(--chart-9), black 25%);
+  --chart-0-deep:color-mix(in srgb, var(--chart-0), black 25%);
+
+  
+  --blue:#475fb1; --indigo:#7389d0; --purple:#6c5cab;
+  --green:#187048; --amber:#8a5a12; --red:#a83a30;
+
+  
+  --page-narrow:900px; --page-default:1200px; --page-wide:1440px;
+  --page-pad:clamp(16px, 3vw, 32px);
+
+  
+  --radius:14px; --radius-sm:9px; --blur:22px;
+  --hi:rgba(255,255,255,.6);
+  --ring:color-mix(in srgb, var(--accent), transparent 78%);
+  --shadow:0 1px 2px rgba(20,28,44,.06), 0 10px 28px -12px rgba(20,28,44,.24);
+  --dur:.28s; --ease:cubic-bezier(.22,.61,.36,1);
+  
+  --scrim:color-mix(in srgb,#000 38%,transparent);
+  --lift:0 16px 30px -24px color-mix(in srgb,#000 80%,transparent);
+
+  
+  
+  --fs-micro:11px;    
+  --fs-small:12px;    
+  --fs-ui:13px;       
+  --fs-body:13.5px;   
+  --fs-lead:15px;     
+  --fs-h2:.95rem;     
+  --fs-h1:1.25rem;    
+  --fs-kpi:28px;      
+  --ls-micro:.08em;   
+  --radius-xs:6px;    
+  --radius-md:12px;   
+  
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px;
+}
+
+
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme: dark;
+    --bg:#131419; --bg-2:#0f1013;
+    --card:#20222b; --card-solid:#20222b; --surface:#20222b;
+    --glass:rgba(34,36,44,.55);
+    --border:rgba(255,255,255,.09); --text:#e8e9ee; --muted:#9da0ab;
+    --accent:#93a9ea; --accent-2:#8fb897; --on-accent:#111219;
+    --good:#4ec98c; --warn:#e0a944; --crit:#ef7b72;
+    --blue:#93a9ea; --indigo:#a9bcf0; --purple:#b8a9e6;
+    --green:#4ec98c; --amber:#e0a944; --red:#ef7b72;
+    --hi:rgba(255,255,255,.05);
+    --shadow:0 16px 40px -18px rgba(0,0,0,.55);
+  }
+}
+
+
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f8f9fb; --bg-2:#f1f3f7;
+  --card:#ffffff; --card-solid:#ffffff; --surface:#ffffff;
+  --glass:rgba(255,255,255,.62);
+  --border:rgba(38,40,48,.12); --text:#262830; --muted:#61636c;
+  --accent:#475fb1; --accent-2:#6f9a78; --on-accent:#ffffff;
+  --good:#187048; --warn:#8a5a12; --crit:#a83a30;
+  --blue:#475fb1; --indigo:#7389d0; --purple:#6c5cab;
+  --green:#187048; --amber:#8a5a12; --red:#a83a30;
+  --hi:rgba(255,255,255,.6);
+  --shadow:0 1px 2px rgba(20,28,44,.06), 0 10px 28px -12px rgba(20,28,44,.24);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#131419; --bg-2:#0f1013;
+  --card:#20222b; --card-solid:#20222b; --surface:#20222b;
+  --glass:rgba(34,36,44,.55);
+  --border:rgba(255,255,255,.09); --text:#e8e9ee; --muted:#9da0ab;
+  --accent:#93a9ea; --accent-2:#8fb897; --on-accent:#111219;
+  --good:#4ec98c; --warn:#e0a944; --crit:#ef7b72;
+  --blue:#93a9ea; --indigo:#a9bcf0; --purple:#b8a9e6;
+  --green:#4ec98c; --amber:#e0a944; --red:#ef7b72;
+  --hi:rgba(255,255,255,.05);
+  --shadow:0 16px 40px -18px rgba(0,0,0,.55);
+}
+
+:root{color-scheme:light dark;--pm-bg:var(--bg,#f7f7f5);--pm-surface:var(--surface,#fff);--pm-text:var(--text,#20201e);--pm-muted:var(--muted,#77736c);--pm-border:var(--border,#d9d6d0)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{background:var(--pm-bg);color:var(--pm-text);font:13px -apple-system,sans-serif;margin:18px;max-width:680px}label{display:grid;grid-template-columns:180px 1fr;gap:12px;margin:10px 0;align-items:center}input,select.in{background:var(--pm-surface);border:1px solid var(--pm-border);border-radius:7px;color:var(--pm-text);padding:7px}.guidance{color:var(--pm-muted);margin:4px 0 14px 192px}
+@media (prefers-color-scheme: dark){:root{--pm-bg:var(--bg,#191918);--pm-surface:var(--surface,#242422);--pm-text:var(--text,#f1efeb);--pm-muted:var(--muted,#aaa69f);--pm-border:var(--border,#494641)}}
+</style></head>
+<body>
+  <label><span id="learner-label" data-text="preferencesLearning"></span><select id="learner" class="in" data-pref-key="learner"></select></label>
+  <label id="deck-ko-row"><span data-text="koreanDeck"></span><select id="deck" class="in" data-pref-key="deck"></select></label>
+  <label id="deck-de-row"><span data-text="germanDeck"></span><select id="deck-de" class="in" data-pref-key="deckDe"></select></label>
+  <label id="deck-en-row"><span data-text="englishDeck"></span><select id="deck-en" class="in" data-pref-key="deckEn"></select></label>
+  <label id="level-de-row"><span data-text="preferencesGermanLevel"></span><select id="level-de" class="in" data-pref-key="levelDe"></select></label>
+  <label id="level-en-row"><span data-text="preferencesEnglishLevel"></span><select id="level-en" class="in" data-pref-key="levelEn"></select></label>
+  <p id="deck-guidance" class="guidance" hidden></p>
+  <label><span data-text="deeplKey"></span><input id="deepl-key" data-pref-key="deeplKey" type="password"></label>
+  <label><span data-text="ankiUrl"></span><input id="anki-url" data-pref-key="ankiUrl"></label>
+  <label><span data-text="noteType"></span><input id="note-type" data-pref-key="noteType"></label>
+  <label><span data-text="ffmpegPath"></span><input id="ffmpeg-path" data-pref-key="ffmpegPath"></label>
+  <label><span data-text="ytdlpPath"></span><input id="ytdlp-path" data-pref-key="ytdlpPath"></label>
+  <label><span data-text="claudePath"></span><input id="claude-path" data-pref-key="claudePath"></label>
+  <label><span data-text="claudeModel"></span><input id="claude-model" data-pref-key="claudeModel"></label>
+  <label><span data-text="audioPadding"></span><input id="audio-pad" data-pref-key="audioPadSeconds" data-type="float" type="number" min="0" step="0.05"></label>
+  <label><span data-text="captureHotkey"></span><input id="hotkey" data-pref-key="hotkey"></label>
+  <label><span data-text="resumeAfterAdd"></span><input id="resume" data-pref-key="resumeAfterAdd" data-type="bool" type="checkbox"></label>
+  <label><span data-text="translationProvider"></span><select id="provider" class="in" data-pref-key="translateProvider"></select></label>
+  <label><span data-text="hoverSubtitles"></span><input id="hover" data-pref-key="hoverSubtitles" data-type="bool" type="checkbox"></label>
+  <label><span data-text="pauseOnHover"></span><input id="pause-hover" data-pref-key="pauseOnHover" data-type="bool" type="checkbox"></label>
+  <label><span data-text="hoverHotkey"></span><input id="overlay-hotkey" data-pref-key="overlayHotkey"></label>
+  <script src="text/en.js"></script>
+  <script src="text/ko.js"></script>
+  <script src="text/page.js"></script>
+  <script src="preferences.js"></script>
+</body>
+</html>
