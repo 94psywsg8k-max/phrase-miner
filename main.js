@@ -627,6 +627,7 @@ async function detectCardLanguage(card) {
 async function mineThisLine(target = "") {
   iina.mpv.set("pause", true);
   hoverPaused = false;
+  sidebarShows += 1;
   iina.sidebar.show();
   refreshSettings();
   postSidebarText();
@@ -902,11 +903,21 @@ function onReplay() {
   iina.mpv.set("pause", false);
 }
 
-function closeCard() {
+let sidebarShows = 0;
+
+// IINA 1.5.2 aborts when the sidebar is hidden from an http answer's thread (crash report
+// 2026-12-21). After an await, the page is asked to close; its reply arrives on the main thread.
+function closeCard({ onMainThread }) {
   captureGeneration += 1;
   current = null;
-  iina.sidebar.hide();
   postSidebar("capture", { capture: null, hints: [] });
+  if (onMainThread) iina.sidebar.hide();
+  else postSidebar("close", { shown: sidebarShows });
+}
+
+// A reply that arrives after the sidebar was shown again (a new line, or an error) is stale.
+function onCloseRequest(data) {
+  if (current === null && data && data.shown === sidebarShows) iina.sidebar.hide();
 }
 
 // The overlay message is larger and stays longer than IINA's own, which is the fallback.
@@ -916,7 +927,7 @@ function showOnVideo(title, detail) {
 }
 
 function onDismiss() {
-  closeCard();
+  closeCard({ onMainThread: true });
   iina.mpv.set("pause", false);
 }
 
@@ -1120,7 +1131,7 @@ async function onAdd(data) {
     showOnVideo(localized("cardAdded", { deck: settings.deck }), capture.text);
     if (current === card) {
       postSidebar("added", { noteId });
-      closeCard();
+      closeCard({ onMainThread: false });
       if (settings.config.resumeAfterAdd) iina.mpv.set("pause", false);
     }
   } catch (error) {
@@ -1150,6 +1161,7 @@ whenWindowLoaded(() => {
   iina.sidebar.onMessage("include-previous", onIncludePrevious);
   iina.sidebar.onMessage("replay", onReplay);
   iina.sidebar.onMessage("dismiss", onDismiss);
+  iina.sidebar.onMessage("close", onCloseRequest);
   iina.sidebar.onMessage("ask", onAsk);
   iina.sidebar.onMessage("add", onAdd);
 });

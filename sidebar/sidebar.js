@@ -262,6 +262,8 @@
   for (const name of ["text", "setup", "capture", "language", "picture", "notice", "hints", "translation", "gloss", "audio", "added", "error", "chat", "proposal"]) {
     globalThis.iina.onMessage(name, (data) => receive(name, receiveText(data)));
   }
+  // The plugin cannot hide the sidebar after an await; this reply arrives on IINA's main thread.
+  globalThis.iina.onMessage("close", (data) => globalThis.iina.postMessage("close", data));
   globalThis.iina.postMessage("ready", {});
   render();
 }());
