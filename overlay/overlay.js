@@ -12,6 +12,7 @@
   let copy = globalThis.PhraseMinerText ? globalThis.PhraseMinerText.en : model.defaultCopy;
   let state = model.initialState();
   let leaveTimer = null;
+  let toastTimer = null;
   let renderedLineId = null;
   let subtitleWords = [];
   let popupWords = [];
@@ -117,6 +118,14 @@
     copy = received.copy;
     globalThis.PhraseMinerText.apply(document, received.locale, copy);
     render();
+  });
+  globalThis.iina.onMessage("toast", (data) => {
+    const { title, detail } = receiveText(data);
+    byId("toast-title").textContent = title;
+    byId("toast-detail").textContent = detail;
+    byId("toast").classList.add("shown");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => byId("toast").classList.remove("shown"), 2500);
   });
   for (const name of ["line", "translation", "gloss"]) {
     globalThis.iina.onMessage(name, (data) => update(model.onMain(state, name, receiveText(data), copy)));

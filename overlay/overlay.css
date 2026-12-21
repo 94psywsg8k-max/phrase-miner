@@ -132,6 +132,15 @@
 body { background: transparent; margin: 0; overflow: hidden; }
 /* While the popup is open this layer covers the video, so leaving a word is still seen (overlay.js). */
 #leave-guard { inset: 0; position: fixed; }
+#toast {
+  align-items: center; background: var(--pm-surface); border: 1px solid var(--pm-border); border-radius: 12px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 28%); color: var(--pm-text); display: flex; flex-direction: column; gap: 4px;
+  left: 50%; max-width: 80vw; opacity: 0; padding: 14px 22px; pointer-events: none; position: fixed; text-align: center;
+  width: max-content; top: 9vh; transform: translate(-50%, -8px); transition: opacity 180ms ease, transform 180ms ease;
+}
+#toast.shown { opacity: 1; transform: translate(-50%, 0); }
+#toast strong { font-size: clamp(17px, 2vw, 24px); }
+#toast span { color: var(--pm-muted); font-size: 14px; }
 #stage { pointer-events: none; }
 #subtitle, #popup { pointer-events: auto; }
 #stage { align-items: center; bottom: 7vh; display: flex; flex-direction: column; left: 4vw; position: fixed; right: 4vw; }

@@ -368,7 +368,7 @@ async function refreshDecksAndSetup(activeConfig = config) {
 
 // Anki may be opened after the video: ask again until the deck list has arrived once.
 async function retryDeckList() {
-  if (decksLoaded || deckRetryRunning || !sidebarReady || (current && !current.added)) return;
+  if (decksLoaded || deckRetryRunning || !sidebarReady || current) return;
   deckRetryRunning = true;
   try {
     const shownLocale = interfaceLocale;
@@ -902,10 +902,21 @@ function onReplay() {
   iina.mpv.set("pause", false);
 }
 
-function onDismiss() {
+function closeCard() {
   captureGeneration += 1;
   current = null;
   iina.sidebar.hide();
+  postSidebar("capture", { capture: null, hints: [] });
+}
+
+// The overlay message is larger and stays longer than IINA's own, which is the fallback.
+function showOnVideo(title, detail) {
+  if (overlayEnabled) postOverlay("toast", { title, detail });
+  else iina.core.osd(title);
+}
+
+function onDismiss() {
+  closeCard();
   iina.mpv.set("pause", false);
 }
 
@@ -1106,17 +1117,18 @@ async function onAdd(data) {
       fields, audio, picture, deck: settings.deck, model: settings.noteType, tags: buildTags(capture),
       definition: settings.learner,
     }, settings.config.ankiUrl);
-    card.added = true;
+    showOnVideo(localized("cardAdded", { deck: settings.deck }), capture.text);
     if (current === card) {
       postSidebar("added", { noteId });
-      iina.core.osd(interfaceText.cardAdded);
+      closeCard();
       if (settings.config.resumeAfterAdd) iina.mpv.set("pause", false);
     }
   } catch (error) {
     const duplicate = Boolean(error && error.duplicate);
-    postSidebar("error", {
-      message: duplicate ? interfaceText.duplicate : visibleError(error), duplicate,
-    });
+    const message = duplicate ? interfaceText.duplicate : visibleError(error);
+    // Once the sidebar shows another line or none, this failure belongs on the video.
+    if (current === card) postSidebar("error", { message, duplicate });
+    else iina.core.osd(message);
   } finally {
     card.adding = false;
   }

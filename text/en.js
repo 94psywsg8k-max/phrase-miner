@@ -94,7 +94,7 @@
     setupAnkiAction: "Open Anki with AnkiConnect enabled",
     noSubtitle: "no subtitle on screen - turn on subtitles",
     changedLine: "Claude changed the line; the captured line was kept.",
-    cardAdded: "Card added",
+    cardAdded: "✓ Added to {deck}",
     noResponse: "no response",
     toolMissing: "not found at {path} - set it in Preferences",
     ankiUnreachable: "Anki isn't reachable at {url} (is Anki open?): {detail}",

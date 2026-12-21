@@ -1,10 +1,10 @@
 {
   "name": "Phrase miner",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "author": {
     "name": "phrase-miner"
   },
-  "ghVersion": 3,
+  "ghVersion": 4,
   "identifier": "local.phrase-miner",
   "description": "Mine subtitle lines with their audio into Anki.",
   "entry": "main.js",

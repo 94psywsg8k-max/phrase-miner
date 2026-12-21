@@ -182,6 +182,8 @@
 
   function render(forceFields = false) {
     const hasCapture = Boolean(state.capture);
+    byId("status").textContent = state.added ? copy.added : copy.captureAction;
+    byId("status").className = state.added ? "added" : "";
     byId("empty").hidden = hasCapture;
     byId("card").hidden = !hasCapture;
     renderSetup();
@@ -205,8 +207,6 @@
     byId("add-without").hidden = !["failed", "unsupported"].includes(state.audio);
     byId("error").hidden = !state.error;
     byId("error").textContent = state.error;
-    byId("status").textContent = state.added ? copy.added : copy.captureAction;
-    byId("status").className = state.added ? "added" : "";
     const messages = byId("messages");
     messages.replaceChildren(...state.chat.map((message) => {
       const line = document.createElement("p");

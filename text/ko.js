@@ -85,7 +85,7 @@
     setupAnkiAction: "AnkiConnect가 활성화된 Anki를 여세요.",
     noSubtitle: "화면에 자막이 없습니다. 자막을 켜세요.",
     changedLine: "Claude가 문장을 바꾸어 원래 캡처한 문장을 유지했습니다.",
-    cardAdded: "카드가 추가되었습니다.",
+    cardAdded: "✓ ‘{deck}’ 덱에 추가되었습니다.",
     noResponse: "응답이 없습니다.",
     toolMissing: "{path}에 프로그램이 없습니다. 환경설정에서 경로를 지정하세요.",
     ankiUnreachable: "{url}의 Anki에 연결할 수 없습니다. Anki가 열려 있는지 확인하세요: {detail}",
